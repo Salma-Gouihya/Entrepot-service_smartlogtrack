@@ -1,0 +1,7 @@
+{
+  "reference": "TEST001",
+  "size": "SMALL",
+  "expediteur": "Test Sender",
+  "destinataire": "Test Receiver",
+  "commentaire": "Test automatique"
+}

@@ -1,0 +1,41 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:smartlogtrack_entrepot_db}
+    username: ${DB_USER:postgres}
+    password: '${DB_PASSWORD:Goui3006}'
+  jpa:
+    hibernate.ddl-auto: update  # Crée les tables automatiquement
+    show-sql: true
+    open-in-view: false
+    # Affiche les requêtes SQL dans les logs
+    properties:
+      hibernate:
+        format_sql: true# Affiche les requêtes SQL dans les logs
+  flyway:
+    baseline-on-migrate: true
+# Kafka
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      group-id: entrepot-service-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: '*'
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      show-details: when_authorized
+  metrics:
+    tags:
+      application: entrepot-service
